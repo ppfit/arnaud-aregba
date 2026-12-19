@@ -199,8 +199,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
       <div class="arrows"><button id="prev" aria-label="Vidéo précédente">←</button><button id="next" aria-label="Vidéo suivante">→</button></div>
     </div>
     <div class="reel" id="reel"></div>
-    <p class="small">Couvertures provisoires : les vraies images des shorts sont à ajouter.</p>
-  </div>
+      </div>
 </section>
 
 <style>
@@ -345,7 +344,8 @@ const vids=[
  {t:'Corps à cœur : la Judo Pro League',s:'France Judo',img:'img/histoire.jpg',url:yt+'zi3epctgxas'}];
 const play='<svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg>';
 const reel=document.getElementById('reel');
-reel.innerHTML=vids.map(v=>`<a href="${v.url}" target="_blank" rel="noopener"><img src="${v.img}" alt=""><span class="play">${play}</span><span class="cap"><b>${v.t}</b><span>${v.s}</span></span></a>`).join('');
+const cov=v=>'https://i.ytimg.com/vi/'+v.url.split('/').pop()+'/oardefault.jpg';
+reel.innerHTML=vids.map(v=>`<a href="${v.url}" target="_blank" rel="noopener"><img src="${cov(v)}" data-alt="${v.img}" onerror="if(this.src!==this.dataset.alt)this.src=this.dataset.alt" alt=""><span class="play">${play}</span><span class="cap"><b>${v.t}</b><span>${v.s}</span></span></a>`).join('');
 const step=d=>reel.scrollBy({left:d*(reel.firstElementChild.offsetWidth+16),behavior:'smooth'});
 document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('next').onclick=()=>step(1);
