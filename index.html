@@ -61,6 +61,9 @@ nav .links a:hover::after{transform:scaleX(1)}
 #date.flash{animation:flash 1.2s ease}
 @keyframes flash{0%,40%{box-shadow:0 0 0 3px #1f8a3e;background:#16351f}100%{box-shadow:none}}
 #ok{animation:up .4s ease-out}
+.magnetic{transition:translate .35s cubic-bezier(.22,1.6,.36,1),transform .15s ease,background-color .2s ease,color .2s ease,box-shadow .2s ease;will-change:translate}
+.magnetic.mg-on{transition:translate .12s linear,transform .15s ease,background-color .2s ease,color .2s ease,box-shadow .2s ease}
+.magnetic span.mg-in{display:inline-block;transition:translate .35s cubic-bezier(.22,1.6,.36,1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -516,6 +519,22 @@ document.addEventListener('pointerdown',e=>{
   o.className='ripple';o.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
   b.appendChild(o);o.addEventListener('animationend',()=>o.remove());
 });
+
+// Effet magnétique (boutons de devis)
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const mags=[...document.querySelectorAll('a.btn[href="#devis"],#f button[type=submit]')];
+  const zone=90,force=.35;
+  mags.forEach(b=>b.classList.add('magnetic'));
+  addEventListener('pointermove',e=>{
+    for(const b of mags){
+      const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy;
+      const inside=Math.abs(dx)<r.width/2+zone&&Math.abs(dy)<r.height/2+zone;
+      if(inside){b.classList.add('mg-on');b.style.translate=`${dx*force}px ${dy*force}px`}
+      else if(b.classList.contains('mg-on')){b.classList.remove('mg-on');b.style.translate='0px 0px'}
+    }
+  },{passive:true});
+  document.addEventListener('pointerleave',()=>mags.forEach(b=>{b.classList.remove('mg-on');b.style.translate='0px 0px'}));
+}
 
 const f=document.getElementById('f'),ok=document.getElementById('ok'),to='arnaudaregba.judo@gmail.com';
 const val=i=>document.getElementById(i).value.trim();
