@@ -376,13 +376,14 @@ form .btn{grid-column:1/-1;justify-self:start}
       <label>Nombre de judokas<input id="nb" name="nb" inputmode="numeric" placeholder="ex. 40"></label>
       <label class="full">Public (âges, niveaux)<input id="public" name="public" placeholder="ex. enfants de 6 à 12 ans et compétiteurs cadets"></label>
       <label class="full">Votre projet<textarea id="msg" name="msg" placeholder="Fête du club, stage de vacances, remise des ceintures…"></textarea></label>
+      <input type="text" id="_honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label class="opt" for="cartes">
         <input type="checkbox" id="cartes" name="cartes">
         <span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
         <span><span class="tag">Option souvenir</span><b>50 cartes dédicacées par Arnaud</b><small>Format A6, signées à la main pendant la séance : chaque judoka repart avec son souvenir.</small></span>
         <span class="prix">20 €<span>soit 0,40 € la carte</span></span>
       </label>
-      <p class="legal">La séance de dédicaces et le mondo sont inclus. Les autorisations de droit à l'image des enfants restent à la charge du club.</p>
+      <p class="legal">La séance de dédicaces et le mondo sont inclus. Les autorisations de droit à l'image des enfants restent à la charge du club. Vos informations servent uniquement à répondre à votre demande de devis et ne sont pas transmises à des tiers.</p>
       <button class="btn" type="submit">Envoyer ma demande de devis</button>
       <div id="ok" role="status"></div>
     </form>
@@ -561,17 +562,30 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 
 const f=document.getElementById('f'),ok=document.getElementById('ok'),to='arnaudaregba.judo@gmail.com';
 const val=i=>document.getElementById(i).value.trim();
-f.addEventListener('submit',e=>{
+f.addEventListener('submit',async e=>{
   e.preventDefault();
   const miss=['club','ville','nom','email'].filter(i=>!val(i));
   ok.style.display='block';
   if(miss.length){ok.textContent='Merci de remplir le nom du club, la ville, votre nom et votre e-mail.';document.getElementById(miss[0]).focus();return}
-  const body=[['Club',val('club')],['Ville',val('ville')],['Contact',val('nom')],['E-mail',val('email')],['Téléphone',val('tel')],['Date souhaitée',val('date')],['Format',val('format')],['Nombre de judokas',val('nb')],['Public',val('public')],['Projet',val('msg')],['Option 50 cartes dédicacées (20 €)',document.getElementById('cartes').checked?'Oui':'Non']].map(([k,v])=>k+' : '+v).join('\n');
-  const href='mailto:'+to+'?subject='+encodeURIComponent('Demande de devis masterclass – '+val('club'))+'&body='+encodeURIComponent(body);
-  ok.innerHTML='';
-  const a=document.createElement('a');a.href=href;a.textContent='Ouvrir ma messagerie avec la demande prête à envoyer';
-  ok.append('Votre demande est prête. ',a,document.createTextNode(' Si rien ne s\'ouvre, écrivez à '+to+'.'));
-  location.href=href;
+  if(document.getElementById('_honey').value)return;
+  const champs=[['Club',val('club')],['Ville',val('ville')],['Contact',val('nom')],['E-mail',val('email')],['Téléphone',val('tel')],['Date souhaitée',val('date')],['Format',val('format')],['Nombre de judokas',val('nb')],['Public',val('public')],['Projet',val('msg')],['Option 50 cartes dédicacées (20 €)',document.getElementById('cartes').checked?'Oui':'Non']];
+  const sujet='Demande de devis masterclass – '+val('club');
+  const btn=f.querySelector('button[type=submit]');btn.disabled=true;const txt=btn.textContent;btn.textContent='Envoi en cours…';
+  ok.textContent='Envoi de votre demande…';
+  try{
+    const data=Object.fromEntries(champs);data._subject=sujet;data._replyto=val('email');data._template='table';
+    const r=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)==='false')throw new Error(j.message||'envoi refusé');
+    ok.textContent='Merci ! Votre demande de devis a bien été envoyée à Arnaud. Il vous répond rapidement à '+val('email')+'.';
+    f.reset();cal.querySelectorAll('.sel').forEach(x=>{x.classList.remove('sel');x.lastElementChild.textContent='Disponible'});
+  }catch(err){
+    const body=champs.map(([k,v])=>k+' : '+v).join('\n');
+    const href='mailto:'+to+'?subject='+encodeURIComponent(sujet)+'&body='+encodeURIComponent(body);
+    ok.innerHTML='';
+    const a=document.createElement('a');a.href=href;a.textContent='envoyez-la depuis votre messagerie';
+    ok.append('L\'envoi automatique n\'a pas fonctionné. Vous pouvez ',a,document.createTextNode(', ou écrire directement à '+to+'.'));
+  }finally{btn.disabled=false;btn.textContent=txt}
 });
 }
 </script>
