@@ -138,7 +138,8 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .rank .rk-n{text-align:right}
 .rank .rk-n b{display:block;font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}
 .rank .rk-n b sup{font-size:.45em;vertical-align:super;margin-left:2px;color:var(--red)}
-.rank .rk-n span{display:block;font-size:14px;color:#a9a9ae;margin-top:4px}
+.rank .rk-n .cnt{display:inline;font-variant-numeric:tabular-nums;font-size:inherit;color:inherit;margin:0}
+.rank .rk-n > span{display:block;font-size:14px;color:#a9a9ae;margin-top:4px}
 @media(min-width:961px){.pal .rank{grid-column:1/3}.pal .medal{grid-row:1/3;grid-column:3}}
 @media(max-width:960px){.pal .rank{grid-column:1/-1}}
 @media(max-width:480px){.rank{grid-template-columns:auto minmax(0,1fr);padding:16px 18px}.rank .rk-n{grid-column:1/-1;text-align:left}}
@@ -161,7 +162,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
       <div class="rank" id="rank">
         <img class="rk-g" src="img/ijf.png" alt="Fédération internationale de judo">
         <div class="rk-t"><span class="rk-l">Classement mondial IJF · <span style="white-space:nowrap">-81 kg</span></span><span class="rk-d">Au 20 décembre 2026</span></div>
-        <div class="rk-n"><b>41<sup>e</sup></b><span>1 429 points</span></div>
+        <div class="rk-n"><b><span class="cnt" data-to="41">41</span><sup>e</sup></b><span><span class="cnt" data-to="1429">1 429</span> points</span></div>
       </div>
       <div class="medal">
         <img src="img/diplome.jpg" alt="Arnaud Aregba sur le tapis aux côtés d'un jeune judoka ceinture noire">
@@ -534,6 +535,17 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
     }
   },{passive:true});
   document.addEventListener('pointerleave',()=>mags.forEach(b=>{b.classList.remove('mg-on');b.style.translate='0px 0px'}));
+}
+
+// Compteur animé du classement mondial
+{
+  const cnts=[...document.querySelectorAll('.cnt')],fmt=n=>Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&cnts.length){
+    cnts.forEach(c=>c.textContent='0');
+    const run=()=>{const t0=performance.now(),d=2000;const tick=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,4);cnts.forEach(c=>c.textContent=fmt(+c.dataset.to*e));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+    const ioRank=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){ioRank.disconnect();run()}},{threshold:.5});
+    ioRank.observe(document.getElementById('rank'));
+  }
 }
 
 const f=document.getElementById('f'),ok=document.getElementById('ok'),to='arnaudaregba.judo@gmail.com';
