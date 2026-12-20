@@ -133,6 +133,9 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .or{background:#d4a72c}.ar{background:#a7acb3}.br{background:#b36b34}.no{background:transparent;border:1.5px solid var(--mut)}
 .rank{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:0;padding:20px 24px;border-radius:8px;background:var(--dark);color:#fff}
 .rank .rk-g{width:56px;height:56px;border-radius:50%;background:#fff;padding:3px;object-fit:contain}
+.rank .rk-g{animation:spin 18s linear infinite}
+.rank:hover .rk-g{animation-duration:6s}
+@keyframes spin{to{transform:rotate(360deg)}}
 .rank .rk-l{display:block;font-weight:700;font-size:18px;letter-spacing:-.02em;line-height:1.25}
 .rank .rk-d{display:block;font-size:14px;color:#a9a9ae;margin-top:2px}
 .rank .rk-n{text-align:right}
