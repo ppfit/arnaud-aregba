@@ -23,6 +23,44 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;background:var(--red);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;border:0;border-radius:4px;cursor:pointer}
 .btn:hover{background:#b81b13}.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .lead{font-size:18px;color:var(--mut);max-width:62ch}
+
+/* Animations et finitions */
+.btn,.fl,.cal button,#videos .arrows button{position:relative;overflow:hidden;transition:transform .15s ease,background-color .2s ease,color .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(216,35,26,.28)}
+.btn:active,.fl:active,.cal .libre:active,#videos .arrows button:active{transform:scale(.95)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .55s ease-out;pointer-events:none}
+.cal .libre .ripple{background:rgba(31,138,62,.35)}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+nav .links a{position:relative}
+nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+nav .links a:hover::after{transform:scaleX(1)}
+.reel a{transition:transform .25s ease,box-shadow .25s ease}
+.reel a:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.reel img{transition:transform .5s ease}
+.reel a:hover img{transform:scale(1.06)}
+.reel .play{transition:transform .2s ease}
+.reel a:hover .play{transform:scale(1.12)}
+.inc div{transition:transform .25s ease}
+.inc div:hover{transform:translateY(-4px)}
+.inc div:hover .n{color:var(--ink)}
+.inc .n{transition:color .25s ease}
+#clubs .lg img{transition:transform .25s ease,filter .25s ease;filter:grayscale(.6)}
+#clubs .lg:hover img{transform:scale(1.08) rotate(-2deg);filter:none}
+.formats span{transition:background-color .2s ease,color .2s ease}
+.formats span:hover{background:var(--ink);color:var(--bg)}
+.cal .libre:hover{transform:translateX(3px)}
+.cal .sel{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.04)}100%{transform:scale(1)}}
+.cal.slide-g{animation:slg .3s ease}.cal.slide-d{animation:sld .3s ease}
+@keyframes slg{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes sld{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.hero .pic img{animation:zoomin 1.4s ease-out both}
+@keyframes zoomin{from{transform:scale(1.08)}to{transform:none}}
+.hero h1,.hero .tag{animation:up .7s ease-out both}.hero .tag{animation-delay:.12s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#date.flash{animation:flash 1.2s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 3px #1f8a3e;background:#16351f}100%{box-shadow:none}}
+#ok{animation:up .4s ease-out}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -399,15 +437,26 @@ const rendu=()=>{
   cal.innerHTML=moisListe.slice(debut,debut+2).map(([m,ws])=>`<div><h3>${m}</h3><div class="we">${ws.map(w=>{const d=`Week-end du ${w.lib} ${w.an}`,sel=!w.pris&&d===choisi;return `<button type="button" class="${w.pris?'pris':'libre'}${sel?' sel':''}" data-d="${d}" ${w.pris?'disabled aria-disabled="true"':''}>Week-end du ${w.lib}<small>${w.pris?prisListe[w.id]:sel?'Choisi':'Disponible'}</small></button>`}).join('')}</div></div>`).join('');
   pPrev.disabled=debut===0;pNext.disabled=debut+2>=moisListe.length;
 };
-pPrev.onclick=()=>{debut=Math.max(0,debut-1);rendu()};
-pNext.onclick=()=>{debut=Math.min(moisListe.length-2,debut+1);rendu()};
+const glisse=c=>{cal.classList.remove('slide-g','slide-d');void cal.offsetWidth;cal.classList.add(c)};
+pPrev.onclick=()=>{debut=Math.max(0,debut-1);rendu();glisse('slide-g')};
+pNext.onclick=()=>{debut=Math.min(moisListe.length-2,debut+1);rendu();glisse('slide-d')};
 rendu();
 cal.addEventListener('click',e=>{
   const b=e.target.closest('button.libre');if(!b)return;
   cal.querySelectorAll('.sel').forEach(x=>{x.classList.remove('sel');x.lastElementChild.textContent='Disponible'});
   b.classList.add('sel');b.lastElementChild.textContent='Choisi';choisi=b.dataset.d;
-  const d=document.getElementById('date');d.value=b.dataset.d;d.dispatchEvent(new Event('input',{bubbles:true}));
+  const d=document.getElementById('date');d.value=b.dataset.d;d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash');d.dispatchEvent(new Event('input',{bubbles:true}));
   document.getElementById('devis').scrollIntoView({behavior:'smooth'});
+});
+
+
+// Effet d'onde au clic
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.btn,.fl,.cal .libre,#videos .arrows button');
+  if(!b||b.disabled||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),o=document.createElement('span');
+  o.className='ripple';o.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+  b.appendChild(o);o.addEventListener('animationend',()=>o.remove());
 });
 
 const f=document.getElementById('f'),ok=document.getElementById('ok'),to='arnaudaregba.judo@gmail.com';
