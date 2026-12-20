@@ -351,6 +351,8 @@ form .btn{grid-column:1/-1;justify-self:start}
 .opt:has(input:checked) .box svg{opacity:1;transform:none}
 .opt:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
 @media(max-width:520px){.opt{grid-template-columns:auto minmax(0,1fr)}.opt .prix{grid-column:2;text-align:left}}
+.req{color:var(--red)}
+form .err{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
 #ok{grid-column:1/-1;display:none;padding:16px 18px;border-radius:4px;background:#1b1b1f;border-left:4px solid var(--red);font-size:15px}
 #ok a{color:#fff}
 .legal{grid-column:1/-1;font-size:13px;color:#a9a9ae;margin:0}
@@ -366,16 +368,16 @@ form .btn{grid-column:1/-1;justify-self:start}
       <img src="img/entrainement.jpg" alt="Arnaud Aregba à l'entraînement sur le tapis">
     </div>
     <form id="f" novalidate>
-      <label>Nom du club<input id="club" name="club" required autocomplete="organization"></label>
-      <label>Ville<input id="ville" name="ville" required autocomplete="address-level2"></label>
-      <label>Votre nom<input id="nom" name="nom" required autocomplete="name"></label>
-      <label>Votre e-mail<input id="email" name="email" type="email" required autocomplete="email"></label>
-      <label>Téléphone<input id="tel" name="tel" type="tel" autocomplete="tel"></label>
-      <label>Date souhaitée<input id="date" name="date" placeholder="ex. un samedi de mars"></label>
-      <label>Format envisagé<select id="format" name="format"><option>Une séance</option><option>Une demi-journée</option><option>Un stage d'une journée</option><option>À définir ensemble</option></select></label>
-      <label>Nombre de judokas<input id="nb" name="nb" inputmode="numeric" placeholder="ex. 40"></label>
-      <label class="full">Public (âges, niveaux)<input id="public" name="public" placeholder="ex. enfants de 6 à 12 ans et compétiteurs cadets"></label>
-      <label class="full">Votre projet<textarea id="msg" name="msg" placeholder="Fête du club, stage de vacances, remise des ceintures…"></textarea></label>
+      <label>Nom du club <span class="req">*</span><input id="club" name="club" required autocomplete="organization" required></label>
+      <label>Ville <span class="req">*</span><input id="ville" name="ville" required autocomplete="address-level2" required></label>
+      <label>Votre nom <span class="req">*</span><input id="nom" name="nom" required autocomplete="name" required></label>
+      <label>Votre e-mail <span class="req">*</span><input id="email" name="email" type="email" required autocomplete="email" required></label>
+      <label>Téléphone <span class="req">*</span><input id="tel" name="tel" type="tel" autocomplete="tel" required></label>
+      <label>Date souhaitée <span class="req">*</span><input id="date" name="date" placeholder="ex. un samedi de mars" required></label>
+      <label>Format envisagé <span class="req">*</span><select id="format" required name="format"><option>Une séance</option><option>Une demi-journée</option><option>Un stage d'une journée</option><option>À définir ensemble</option></select></label>
+      <label>Nombre de judokas <span class="req">*</span><input id="nb" name="nb" inputmode="numeric" placeholder="ex. 40" required></label>
+      <label class="full">Public (âges, niveaux) <span class="req">*</span><input id="public" name="public" placeholder="ex. enfants de 6 à 12 ans et compétiteurs cadets" required></label>
+      <label class="full">Votre projet <span class="req">*</span><textarea id="msg" required name="msg" placeholder="Fête du club, stage de vacances, remise des ceintures…"></textarea></label>
       <input type="text" id="_honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label class="opt" for="cartes">
         <input type="checkbox" id="cartes" name="cartes">
@@ -383,7 +385,7 @@ form .btn{grid-column:1/-1;justify-self:start}
         <span><span class="tag">Option souvenir</span><b>50 cartes dédicacées par Arnaud</b><small>Format A6, signées à la main pendant la séance : chaque judoka repart avec son souvenir.</small></span>
         <span class="prix">20 €<span>soit 0,40 € la carte</span></span>
       </label>
-      <p class="legal">La séance de dédicaces et le mondo sont inclus. Les autorisations de droit à l'image des enfants restent à la charge du club. Vos informations servent uniquement à répondre à votre demande de devis et ne sont pas transmises à des tiers.</p>
+      <p class="legal"><span class="req">*</span> Champs obligatoires. La séance de dédicaces et le mondo sont inclus. Les autorisations de droit à l'image des enfants restent à la charge du club. Vos informations servent uniquement à répondre à votre demande de devis et ne sont pas transmises à des tiers.</p>
       <button class="btn" type="submit">Envoyer ma demande de devis</button>
       <div id="ok" role="status"></div>
     </form>
@@ -562,11 +564,15 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 
 const f=document.getElementById('f'),ok=document.getElementById('ok'),to='arnaudaregba.judo@gmail.com';
 const val=i=>document.getElementById(i).value.trim();
+f.addEventListener('input',e=>e.target.classList.remove('err'));
 f.addEventListener('submit',async e=>{
   e.preventDefault();
-  const miss=['club','ville','nom','email'].filter(i=>!val(i));
+  const req=['club','ville','nom','email','tel','date','format','nb','public','msg'];
+  f.querySelectorAll('.err').forEach(x=>x.classList.remove('err'));
+  const miss=req.filter(i=>!val(i));
+  if(val('email')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email'))&&!miss.includes('email'))miss.push('email');
   ok.style.display='block';
-  if(miss.length){ok.textContent='Merci de remplir le nom du club, la ville, votre nom et votre e-mail.';document.getElementById(miss[0]).focus();return}
+  if(miss.length){miss.forEach(i=>document.getElementById(i).classList.add('err'));ok.textContent=miss.length===1&&miss[0]==='email'&&val('email')?'L\'adresse e-mail ne semble pas valide.':'Merci de remplir tous les champs signalés en rouge avant d\'envoyer votre demande.';document.getElementById(miss[0]).focus();return}
   if(document.getElementById('_honey').value)return;
   const champs=[['Club',val('club')],['Ville',val('ville')],['Contact',val('nom')],['E-mail',val('email')],['Téléphone',val('tel')],['Date souhaitée',val('date')],['Format',val('format')],['Nombre de judokas',val('nb')],['Public',val('public')],['Projet',val('msg')],['Option 50 cartes dédicacées (20 €)',document.getElementById('cartes').checked?'Oui':'Non']];
   const sujet='Demande de devis masterclass – '+val('club');
