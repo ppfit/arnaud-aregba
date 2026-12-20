@@ -210,6 +210,25 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 </section>
 
 <style>
+#pourquoi{background:var(--bg);border-bottom:1px solid var(--line)}
+#pourquoi .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:start}
+#pourquoi h2{margin:0}
+#pourquoi p{font-size:18px;line-height:1.65;margin:0 0 22px;max-width:60ch}
+#pourquoi .pts{display:flex;flex-wrap:wrap;gap:10px}
+#pourquoi .pts span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:40px;background:var(--soft);font-size:15px;font-weight:600}
+#pourquoi .pts span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+@media(max-width:760px){#pourquoi .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="pourquoi">
+  <div class="wrap">
+    <h2>Pourquoi je viens dans votre club</h2>
+    <div>
+      <p>Les masterclass m'aident à financer ma carrière de haut niveau : déplacements, stages, préparation. Mais je les fais surtout parce que je viens d'un club, et qu'on m'a dit un jour que je n'y arriverais pas. Venir sur vos tapis, c'est ma façon de rendre au judo ce qu'il m'a donné.</p>
+      <div class="pts"><span>Financer ma carrière</span><span>Rendre au judo</span><span>Transmettre en enseignant diplômé</span></div>
+    </div>
+  </div>
+</section>
+<style>
 #offre .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 #offre .top img{border-radius:6px;width:100%;aspect-ratio:3/2;object-fit:cover}
 .formats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
