@@ -187,6 +187,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .inc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(36px,5vw,60px);border-top:3px solid var(--ink);position:relative;isolation:isolate;padding-bottom:28px}
 .inc::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/podium.jpg) center 40%/cover no-repeat;opacity:.13;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
 :root[data-theme=dark] .inc::before{opacity:.22}
+@media(max-width:900px){.inc::before{background-image:url(img/podium-mobile.jpg);background-position:center 18%}}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .inc::before{opacity:.22}}
 .inc div{padding:22px 20px 0 0}
 .inc div+div{padding-left:20px;border-left:1px solid var(--line)}
