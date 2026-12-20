@@ -221,7 +221,11 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 #dispo .key{display:flex;gap:20px;flex-wrap:wrap;margin:6px 0 0;font-size:15px}
 #dispo .key span{display:inline-flex;align-items:center;gap:8px}
 #dispo .key i{width:16px;height:16px;border-radius:4px}
-.cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,34px);margin-top:28px}
+.calbox{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:14px;align-items:center;margin-top:28px}
+.calbox .fl{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.calbox .fl:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.calbox .fl:disabled{opacity:.25;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,34px);align-self:start}
 .cal h3{font-size:24px;margin-bottom:10px;text-transform:capitalize}
 .cal .we{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .cal button{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 16px;border-radius:6px;border:0;font:600 15px Inter,sans-serif;cursor:pointer;text-align:left}
@@ -231,15 +235,14 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .cal .sel{background:#1f8a3e;color:#fff}
 .cal button small{font-weight:500;font-size:13px}
 .g{background:#1f8a3e}.r{background:var(--red)}
-@media(max-width:900px){.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.cal{grid-template-columns:1fr}}
+@media(max-width:620px){.calbox{grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}.calbox .fl{width:44px;height:44px}.cal{grid-template-columns:1fr}}
 </style>
 <section class="band" id="dispo" style="background:var(--soft)">
   <div class="wrap">
     <h2>Les week-ends disponibles</h2>
     <p class="lead">Choisissez un week-end en vert : il s'ajoute directement à votre demande de devis.</p>
     <div class="key"><span><i class="g"></i>Disponible</span><span><i class="r"></i>En compétition internationale</span></div>
-    <div class="cal" id="cal"></div>
+    <div class="calbox"><button type="button" class="fl" id="calPrev" aria-label="Mois précédents">←</button><div class="cal" id="cal" aria-live="polite"></div><button type="button" class="fl" id="calNext" aria-label="Mois suivants">→</button></div>
     <p class="small">D'après les calendriers provisoires IJF et EJU 2027 (Grands Chelems, Grands Prix, Europe et Mondiaux). Les dates peuvent encore bouger.</p>
   </div>
 </section>
@@ -376,7 +379,7 @@ const prisListe={
  '2027-06-26':'Grand Chelem d\'Oulan-Bator',
  '2027-07-03':'Grand Prix de Qingdao'};
 const pris=Object.keys(prisListe);
-const mois=7,cal=document.getElementById('cal');
+const mois=8,cal=document.getElementById('cal');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const sat=new Date();sat.setHours(12,0,0,0);sat.setDate(sat.getDate()+((6-sat.getDay()+7)%7||7));
 const fin=new Date(sat);fin.setMonth(fin.getMonth()+mois);
@@ -387,11 +390,20 @@ for(const d=new Date(sat);d<fin;d.setDate(d.getDate()+7)){
   const lib=dim.getMonth()===d.getMonth()?`${d.getDate()}–${dim.getDate()} ${d.toLocaleDateString('fr-FR',{month:'long'})}`:`${d.getDate()} ${d.toLocaleDateString('fr-FR',{month:'short'})} – ${dim.getDate()} ${dim.toLocaleDateString('fr-FR',{month:'short'})}`;
   (groupes[k]=groupes[k]||[]).push({id:iso(d),lib,an:d.getFullYear(),pris:pris.includes(iso(d))});
 }
-cal.innerHTML=Object.entries(groupes).map(([m,ws])=>`<div><h3>${m}</h3><div class="we">${ws.map(w=>`<button type="button" class="${w.pris?'pris':'libre'}" data-d="Week-end du ${w.lib} ${w.an}" ${w.pris?'disabled aria-disabled="true"':''}>Week-end du ${w.lib}<small>${w.pris?prisListe[w.id]:'Disponible'}</small></button>`).join('')}</div></div>`).join('');
+const moisListe=Object.entries(groupes);let debut=0;
+const pPrev=document.getElementById('calPrev'),pNext=document.getElementById('calNext');
+let choisi='';
+const rendu=()=>{
+  cal.innerHTML=moisListe.slice(debut,debut+2).map(([m,ws])=>`<div><h3>${m}</h3><div class="we">${ws.map(w=>{const d=`Week-end du ${w.lib} ${w.an}`,sel=!w.pris&&d===choisi;return `<button type="button" class="${w.pris?'pris':'libre'}${sel?' sel':''}" data-d="${d}" ${w.pris?'disabled aria-disabled="true"':''}>Week-end du ${w.lib}<small>${w.pris?prisListe[w.id]:sel?'Choisi':'Disponible'}</small></button>`}).join('')}</div></div>`).join('');
+  pPrev.disabled=debut===0;pNext.disabled=debut+2>=moisListe.length;
+};
+pPrev.onclick=()=>{debut=Math.max(0,debut-1);rendu()};
+pNext.onclick=()=>{debut=Math.min(moisListe.length-2,debut+1);rendu()};
+rendu();
 cal.addEventListener('click',e=>{
   const b=e.target.closest('button.libre');if(!b)return;
   cal.querySelectorAll('.sel').forEach(x=>{x.classList.remove('sel');x.lastElementChild.textContent='Disponible'});
-  b.classList.add('sel');b.lastElementChild.textContent='Choisi';
+  b.classList.add('sel');b.lastElementChild.textContent='Choisi';choisi=b.dataset.d;
   const d=document.getElementById('date');d.value=b.dataset.d;d.dispatchEvent(new Event('input',{bubbles:true}));
   document.getElementById('devis').scrollIntoView({behavior:'smooth'});
 });
