@@ -574,7 +574,7 @@ f.addEventListener('submit',async e=>{
   ok.textContent='Envoi de votre demande…';
   try{
     const data=Object.fromEntries(champs);data._subject=sujet;data._replyto=val('email');data._template='table';
-    const r=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    const r=await fetch('https://formsubmit.co/ajax/74b81e5deb84b2caab72ac05cbbb2916',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
     const j=await r.json().catch(()=>({}));
     if(String(j.success)==='false'&&/activ/i.test(j.message||'')){ok.textContent='Le formulaire est en cours d\'activation. Un e-mail de confirmation vient d\'être envoyé à '+to+' : cliquez sur le lien qu\'il contient, puis renvoyez votre demande.';return}
     if(!r.ok||String(j.success)==='false')throw new Error(j.message||('erreur '+r.status));
