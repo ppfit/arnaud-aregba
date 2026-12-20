@@ -576,7 +576,8 @@ f.addEventListener('submit',async e=>{
     const data=Object.fromEntries(champs);data._subject=sujet;data._replyto=val('email');data._template='table';
     const r=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
     const j=await r.json().catch(()=>({}));
-    if(!r.ok||String(j.success)==='false')throw new Error(j.message||'envoi refusé');
+    if(String(j.success)==='false'&&/activ/i.test(j.message||'')){ok.textContent='Le formulaire est en cours d\'activation. Un e-mail de confirmation vient d\'être envoyé à '+to+' : cliquez sur le lien qu\'il contient, puis renvoyez votre demande.';return}
+    if(!r.ok||String(j.success)==='false')throw new Error(j.message||('erreur '+r.status));
     ok.textContent='Merci ! Votre demande de devis a bien été envoyée à Arnaud. Il vous répond rapidement à '+val('email')+'.';
     f.reset();cal.querySelectorAll('.sel').forEach(x=>{x.classList.remove('sel');x.lastElementChild.textContent='Disponible'});
   }catch(err){
@@ -584,7 +585,9 @@ f.addEventListener('submit',async e=>{
     const href='mailto:'+to+'?subject='+encodeURIComponent(sujet)+'&body='+encodeURIComponent(body);
     ok.innerHTML='';
     const a=document.createElement('a');a.href=href;a.textContent='envoyez-la depuis votre messagerie';
+    a.textContent='l\'envoyer depuis votre messagerie';
     ok.append('L\'envoi automatique n\'a pas fonctionné. Vous pouvez ',a,document.createTextNode(', ou écrire directement à '+to+'.'));
+    console.warn('FormSubmit :',err&&err.message);
   }finally{btn.disabled=false;btn.textContent=txt}
 });
 }
