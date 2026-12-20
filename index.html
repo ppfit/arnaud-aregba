@@ -7,14 +7,14 @@
 <meta name="claude:search" content="Site vitrine d'un judoka de haut niveau qui propose des masterclass aux clubs de judo : séance, stage, mondo et dédicaces. On y lit son palmarès, son histoire, son offre, on choisit un week-end libre dans un calendrier vert et rouge, et on demande un devis par formulaire. Page sombre et blanche avec un accent rouge, grandes photos de judo, typographie condensée sportive.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#121214,#f2f2f2);--soft:light-dark(#f3f1ee,#1a1a1d);--mut:light-dark(#5b5b60,#a9a9ae);--line:light-dark(#e3e0db,#2a2a2e);--red:#d8231a;--dark:#0e0e10}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:.92;margin:0 0 .4em}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:800;line-height:.98;letter-spacing:-.03em;margin:0 0 .4em}
 h2{font-size:clamp(34px,5vw,52px)}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -68,7 +68,7 @@ nav .links a:hover::after{transform:scaleX(1)}
 
 <style>
 nav{position:sticky;top:0;z-index:10;background:var(--dark);color:#fff;display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);height:64px}
-nav .logo{font:800 24px "Barlow Condensed",sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav .logo{font:800 24px Inter,system-ui,sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}
 nav .logo span{color:var(--red)}
 nav .links{display:flex;gap:22px}
 nav .links a{text-decoration:none;font-size:15px;opacity:.85}
@@ -86,9 +86,9 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 <style>
 .hero{background:var(--dark);color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(88vh,720px)}
 .hero .txt{padding:clamp(40px,6vw,90px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center}
-.hero h1{font-size:clamp(54px,9vw,112px);margin:0;line-height:.86}
+.hero h1{font-size:clamp(50px,8vw,104px);margin:0;line-height:.9;letter-spacing:-.045em}
 .hero h1 span{display:block;color:var(--red)}
-.hero .tag{font:700 clamp(22px,2.6vw,30px)/1 "Barlow Condensed",sans-serif;margin:18px 0 10px}
+.hero .tag{font:700 clamp(22px,2.6vw,30px)/1 Inter,system-ui,sans-serif;margin:18px 0 10px}
 .hero p{color:#c9c9cd;font-size:18px;max-width:46ch;margin:0 0 28px}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
 .hero .ghost{background:transparent;border:1.5px solid #fff}
@@ -97,7 +97,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
 .hero .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dark),transparent 30%)}
 .stats{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid #333}
-.stats b{display:block;font:800 40px/1 "Barlow Condensed",sans-serif;color:#fff}
+.stats b{display:block;font:800 40px/1 Inter,system-ui,sans-serif;color:#fff}
 .stats span{font-size:14px;color:#a9a9ae}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero .pic{height:92vw;max-height:520px;order:-1}.hero .pic::after{background:linear-gradient(0deg,var(--dark),transparent 40%)}}
 </style>
@@ -122,7 +122,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .pal h3{font-size:26px;padding-bottom:10px;border-bottom:3px solid var(--ink);margin-bottom:6px}
 .pal ul{list-style:none;margin:0;padding:0}
 .pal li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
-.pal li .y{font:700 15px "Barlow Condensed",sans-serif;color:var(--mut)}
+.pal li .y{font:700 15px Inter,system-ui,sans-serif;color:var(--mut)}
 .pal li b{font-weight:600}
 .pal li .m{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
 .or{background:#d4a72c}.ar{background:#a7acb3}.br{background:#b36b34}.no{background:transparent;border:1.5px solid var(--mut)}
@@ -160,7 +160,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 #histoire .pic img{width:100%;height:100%;object-fit:cover;object-position:82% 30%}
 #histoire .txt{padding:clamp(44px,6vw,96px) max(5vw,16px)}
 #histoire p{color:#d2d2d6;max-width:62ch;font-size:17px}
-#histoire blockquote{margin:30px 0 0;padding:0 0 0 22px;border-left:4px solid var(--red);font:700 clamp(28px,3.6vw,42px)/.98 "Barlow Condensed",sans-serif;color:#fff}
+#histoire blockquote{margin:30px 0 0;padding:0 0 0 22px;border-left:4px solid var(--red);font:700 clamp(28px,3.6vw,42px)/.98 Inter,system-ui,sans-serif;color:#fff}
 #histoire .sig{color:#a9a9ae;font-size:14px;margin-top:12px}
 @media(max-width:760px){#histoire{grid-template-columns:1fr}#histoire .pic{height:90vw}#histoire .pic img{object-position:85% 25%}}
 </style>
@@ -188,7 +188,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .inc::before{opacity:.22}}
 .inc div{padding:22px 20px 0 0}
 .inc div+div{padding-left:20px;border-left:1px solid var(--line)}
-.inc .n{font:800 46px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.inc .n{font:800 46px/1 Inter,system-ui,sans-serif;color:var(--red)}
 .inc h3{font-size:25px;margin:10px 0 6px}
 .inc p{margin:0;color:var(--mut);font-size:15px}
 .note{margin-top:34px;padding:20px 24px;background:var(--soft);border-radius:6px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -230,7 +230,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .reel .play{position:absolute;top:50%;left:50%;translate:-50% -50%;width:58px;height:58px;border-radius:50%;background:rgba(216,35,26,.92);z-index:1;display:grid;place-items:center}
 .reel .play svg{width:22px;height:22px;margin-left:3px}
 .reel .cap{position:absolute;left:14px;right:14px;bottom:14px;z-index:1}
-.reel .cap b{display:block;font:700 21px/1 "Barlow Condensed",sans-serif}
+.reel .cap b{display:block;font:700 21px/1 Inter,system-ui,sans-serif}
 .reel .cap span{font-size:13px;opacity:.85}
 .small{font-size:13px;color:var(--mut);margin-top:10px}
 </style>
@@ -353,7 +353,7 @@ footer .soc{display:flex;gap:12px}
 footer .soc a{width:46px;height:46px;border-radius:50%;border:1px solid #3a3a40;display:grid;place-items:center;color:#fff}
 footer .soc a:hover{background:var(--red);border-color:var(--red)}
 footer .soc svg{width:20px;height:20px;fill:currentColor}
-footer b{color:#fff;font:800 20px "Barlow Condensed",sans-serif}
+footer b{color:#fff;font:800 20px Inter,system-ui,sans-serif}
 </style>
 <footer>
   <div><b>ARNAUD AREGBA</b><br>arnaudaregba.judo@gmail.com<br>@aregboubou</div>
