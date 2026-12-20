@@ -44,8 +44,8 @@ nav .links a:hover::after{transform:scaleX(1)}
 .inc div:hover{transform:translateY(-4px)}
 .inc div:hover .n{color:var(--ink)}
 .inc .n{transition:color .25s ease}
-#clubs .lg img{transition:transform .25s ease,filter .25s ease;filter:grayscale(.6)}
-#clubs .lg:hover img{transform:scale(1.08) rotate(-2deg);filter:none}
+#clubs .lg img{transition:transform .25s ease}
+#clubs .lg:hover img{transform:scale(1.08) rotate(-2deg)}
 .formats span{transition:background-color .2s ease,color .2s ease}
 .formats span:hover{background:var(--ink);color:var(--bg)}
 .cal .libre:hover{transform:translateX(3px)}
@@ -80,7 +80,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 <nav>
   <a class="logo" href="#top">ARNAUD <span>AREGBA</span></a>
   <div class="links"><a href="#palmares">Palmarès</a><a href="#histoire">Mon histoire</a><a href="#offre">L'offre</a><a href="#videos">Vidéos</a><a href="#dispo">Disponibilités</a></div>
-  <a class="btn" href="#devis"><span class="lg-only">Demander un </span>devis</a>
+  <a class="btn" href="#devis"><span class="lg-only">Demander un&nbsp;</span>devis</a>
 </nav>
 
 <style>
@@ -143,7 +143,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
       <div><h3>Championnats de France</h3><ul id="fr"></ul></div>
       <div><h3>International</h3><ul id="intl"></ul></div>
       <div class="medal">
-        <img src="img/medaille.jpg" alt="Arnaud Aregba souriant, sa médaille d'argent européenne à la main">
+        <img src="img/podium-bouquet.jpg" alt="Arnaud Aregba sur le podium, médaille autour du cou et bouquet à la main">
         <div class="d">
           <h3>Diplômé pour enseigner</h3>
           <p><strong>BPJEPS judo</strong>, diplômé</p>
@@ -182,7 +182,10 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 #offre .top img{border-radius:6px;width:100%;aspect-ratio:3/2;object-fit:cover}
 .formats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
 .formats span{padding:10px 16px;border:1.5px solid var(--ink);border-radius:40px;font-weight:600;font-size:15px}
-.inc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(36px,5vw,60px);border-top:3px solid var(--ink)}
+.inc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(36px,5vw,60px);border-top:3px solid var(--ink);position:relative;isolation:isolate;padding-bottom:28px}
+.inc::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/podium.jpg) center 40%/cover no-repeat;opacity:.13;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+:root[data-theme=dark] .inc::before{opacity:.22}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .inc::before{opacity:.22}}
 .inc div{padding:22px 20px 0 0}
 .inc div+div{padding-left:20px;border-left:1px solid var(--line)}
 .inc .n{font:800 46px/1 "Barlow Condensed",sans-serif;color:var(--red)}
@@ -203,7 +206,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
         <div class="formats"><span>Une séance d'entraînement</span><span>Une demi-journée</span><span>Un stage d'une journée</span></div>
         <p class="lead" style="font-size:16px">Ce ne sont que des exemples : tout se construit avec vous.</p>
       </div>
-      <img src="img/enseigne.jpg" alt="Arnaud Aregba explique un placement à un jeune judoka ceinture orange">
+      <img src="img/groupe.jpg" alt="Arnaud Aregba entouré des judokas d'un club après une séance">
     </div>
     <div class="inc">
       <div><div class="n">1</div><h3>Sur le tapis</h3><p>Technique, randori et conseils de compétiteur, par un enseignant diplômé.</p></div>
@@ -242,17 +245,16 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 </section>
 
 <style>
-#clubs .logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:26px}
+#clubs .logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:30px}
 #clubs .lg{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-#clubs .lg img{height:110px;width:auto;object-fit:contain}
-#clubs .lg span{font-size:14px;color:var(--mut);line-height:1.3}
-@media(max-width:860px){#clubs .logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#clubs .lg img{width:132px;height:132px;object-fit:contain;background:#fff;border-radius:50%;padding:10px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+#clubs .lg span{font-size:15px;font-weight:600;color:var(--ink);line-height:1.3}
+@media(max-width:700px){#clubs .logos{grid-template-columns:repeat(2,minmax(0,1fr))}#clubs .lg img{width:110px;height:110px}}
 </style>
 <section class="band" id="clubs">
   <div class="wrap">
     <h2>Ils m'ont fait confiance</h2>
     <div class="logos" id="logos"></div>
-    <p class="small">Clubs et logo provisoires, à remplacer par les vrais clubs.</p>
   </div>
 </section>
 
@@ -396,7 +398,11 @@ document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('next').onclick=()=>step(1);
 reel.tabIndex=0;reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
-const clubs=[1,2,3,4,5,6].map(n=>({nom:'Judo Club '+n,logo:'img/club.png'}));
+const clubs=[
+ {nom:'US Orléans Judo',logo:'img/club-orleans.png'},
+ {nom:'Dojo Angloy',logo:'img/club-angloy.png'},
+ {nom:'Judo Leialki Hasparren',logo:'img/club-hasparren.png'},
+ {nom:'P.U.C Judo',logo:'img/club-puc.png'}];
 document.getElementById('logos').innerHTML=clubs.map(c=>`<div class="lg"><img src="${c.logo}" alt="Logo ${c.nom}"><span>${c.nom}</span></div>`).join('');
 
 const ic={
