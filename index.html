@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arnaud Aregba masterclass judo</title>
-<meta name="claude:search" content="Site vitrine d'un judoka de haut niveau qui propose des masterclass aux clubs de judo : séance, stage, mondo et dédicaces. On y lit son palmarès, son histoire, son offre, on choisit un week-end libre dans un calendrier vert et rouge, et on demande un devis par formulaire. Page sombre et blanche avec un accent rouge, grandes photos de judo, typographie condensée sportive.">
+<meta name="claude:search" content="Site vitrine d'un judoka de haut niveau qui propose des masterclass aux clubs de judo : séance, stage, mondo et dédicaces. On y lit son palmarès, son histoire, son offre, on choisit un week-end libre dans un calendrier vert et rouge, et on demande un devis par formulaire, avec une option de cartes dédicacées. Page sombre et blanche avec un accent rouge, grandes photos de judo, typographie condensée sportive.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
@@ -217,7 +217,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
       <div><div class="n">3</div><h3>Dédicaces et photos</h3><p>Arnaud vient avec ses médailles : un vrai souvenir pour les jeunes et leurs parents.</p></div>
       <div><div class="n">4</div><h3>Photos libres de droits</h3><p>Photos et vidéos libres d'utilisation pour la communication de votre club.</p></div>
     </div>
-    <div class="note"><p><strong>Tarif sur devis.</strong> Dites-nous ce dont vous rêvez pour votre club, et on vous envoie une proposition adaptée.</p><a class="btn" href="#devis">Demander un devis</a></div>
+    <div class="note"><p><strong>Tarif sur devis.</strong> Dites-nous ce dont vous rêvez pour votre club, et on vous envoie une proposition adaptée.<br><span style="color:var(--red);font-weight:600">En option : 50 cartes dédicacées par Arnaud pour 20 €.</span></p><a class="btn" href="#devis">Demander un devis</a></div>
   </div>
 </section>
 
@@ -306,6 +306,21 @@ label.full{grid-column:1/-1}
 input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;min-height:48px;border-radius:4px;border:1px solid #3a3a40;background:#1b1b1f;color:#fff}
 textarea{min-height:120px;resize:vertical}
 form .btn{grid-column:1/-1;justify-self:start}
+.opt{grid-column:1/-1;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 20px;border-radius:10px;border:2px dashed #5a5a62;background:linear-gradient(135deg,#1b1b1f,#24181a);cursor:pointer;transition:border-color .2s ease,background .2s ease,transform .15s ease;font-weight:400}
+.opt:hover{border-color:var(--red);transform:translateY(-2px)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .box{width:28px;height:28px;border-radius:7px;border:2px solid #8a8a92;display:grid;place-items:center;transition:all .2s ease}
+.opt .box svg{width:16px;height:16px;stroke:#fff;stroke-width:3;fill:none;opacity:0;transform:scale(.4);transition:all .2s ease}
+.opt .tag{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;margin-bottom:6px}
+.opt b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.15}
+.opt small{display:block;font-size:14px;color:#b9b9bf;margin-top:4px;line-height:1.4}
+.opt .prix{font-size:30px;font-weight:800;letter-spacing:-.03em;color:#fff;white-space:nowrap;text-align:right;line-height:1}
+.opt .prix span{display:block;font-size:12px;font-weight:500;color:#b9b9bf;letter-spacing:0;margin-top:4px}
+.opt:has(input:checked){border-style:solid;border-color:var(--red);background:linear-gradient(135deg,#2a1214,#3a1416)}
+.opt:has(input:checked) .box{background:var(--red);border-color:var(--red)}
+.opt:has(input:checked) .box svg{opacity:1;transform:none}
+.opt:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:520px){.opt{grid-template-columns:auto minmax(0,1fr)}.opt .prix{grid-column:2;text-align:left}}
 #ok{grid-column:1/-1;display:none;padding:16px 18px;border-radius:4px;background:#1b1b1f;border-left:4px solid var(--red);font-size:15px}
 #ok a{color:#fff}
 .legal{grid-column:1/-1;font-size:13px;color:#a9a9ae;margin:0}
@@ -331,6 +346,12 @@ form .btn{grid-column:1/-1;justify-self:start}
       <label>Nombre de judokas<input id="nb" name="nb" inputmode="numeric" placeholder="ex. 40"></label>
       <label class="full">Public (âges, niveaux)<input id="public" name="public" placeholder="ex. enfants de 6 à 12 ans et compétiteurs cadets"></label>
       <label class="full">Votre projet<textarea id="msg" name="msg" placeholder="Fête du club, stage de vacances, remise des ceintures…"></textarea></label>
+      <label class="opt" for="cartes">
+        <input type="checkbox" id="cartes" name="cartes">
+        <span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><span class="tag">Option souvenir</span><b>50 cartes dédicacées par Arnaud</b><small>Format A6, signées à la main pendant la séance : chaque judoka repart avec son souvenir du champion.</small></span>
+        <span class="prix">20 €<span>soit 0,40 € la carte</span></span>
+      </label>
       <p class="legal">La séance de dédicaces et le mondo sont inclus. Les autorisations de droit à l'image des enfants restent à la charge du club.</p>
       <button class="btn" type="submit">Envoyer ma demande de devis</button>
       <div id="ok" role="status"></div>
@@ -487,7 +508,7 @@ f.addEventListener('submit',e=>{
   const miss=['club','ville','nom','email'].filter(i=>!val(i));
   ok.style.display='block';
   if(miss.length){ok.textContent='Merci de remplir le nom du club, la ville, votre nom et votre e-mail.';document.getElementById(miss[0]).focus();return}
-  const body=[['Club',val('club')],['Ville',val('ville')],['Contact',val('nom')],['E-mail',val('email')],['Téléphone',val('tel')],['Date souhaitée',val('date')],['Format',val('format')],['Nombre de judokas',val('nb')],['Public',val('public')],['Projet',val('msg')]].map(([k,v])=>k+' : '+v).join('\n');
+  const body=[['Club',val('club')],['Ville',val('ville')],['Contact',val('nom')],['E-mail',val('email')],['Téléphone',val('tel')],['Date souhaitée',val('date')],['Format',val('format')],['Nombre de judokas',val('nb')],['Public',val('public')],['Projet',val('msg')],['Option 50 cartes dédicacées (20 €)',document.getElementById('cartes').checked?'Oui':'Non']].map(([k,v])=>k+' : '+v).join('\n');
   const href='mailto:'+to+'?subject='+encodeURIComponent('Demande de devis masterclass – '+val('club'))+'&body='+encodeURIComponent(body);
   ok.innerHTML='';
   const a=document.createElement('a');a.href=href;a.textContent='Ouvrir ma messagerie avec la demande prête à envoyer';
