@@ -112,7 +112,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
     <div class="cta"><a class="btn" href="#devis">Inviter Arnaud dans mon club</a><a class="btn ghost" href="#offre">Découvrir l'offre</a></div>
     <div class="stats">
       <div><b>2×</b><span>Champion de France seniors</span></div>
-      <div><b>9</b><span>Médailles aux France</span></div>
+      <div><b>6</b><span>Podiums aux France</span></div>
       <div><b>U23</b><span>Champion d'Europe</span></div>
     </div>
   </div>
@@ -122,14 +122,22 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 <style>
 #palmares{background:var(--bg)}
 .pal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:clamp(20px,3vw,40px);margin-top:34px}
-.pal h3{font-size:26px;padding-bottom:10px;border-bottom:3px solid var(--ink);margin-bottom:6px}
-.pal ul{list-style:none;margin:0;padding:0}
-.pal h3.fl-t{display:flex;align-items:center;gap:10px}
-.pal .flag{width:.8em;height:.8em;flex:none}
-.pal li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
-.pal li .y{font:700 15px Inter,system-ui,sans-serif;color:var(--mut)}
-.pal li b{font-weight:600}
-.pal li .m{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.pcard{position:relative;background:var(--soft);border-radius:14px;padding:26px 24px 14px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.pcard::before{content:"";position:absolute;left:0;right:0;top:0;height:6px}
+.pcard.fr::before{background:linear-gradient(90deg,#002395 0 33.3%,#fff 33.3% 66.6%,#ED2939 66.6%)}
+.pcard.in::before{background:#1f6fd1}
+.pcard .ph{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.pcard .flag{width:44px;height:44px;flex:none;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.pcard h3{font-size:22px;margin:0;line-height:1.05}
+.pcard .cnt-m{display:block;font-size:14px;font-weight:500;color:var(--mut);margin-top:4px;letter-spacing:0}
+.pcard ul{list-style:none;margin:0;padding:0}
+.pcard li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.pcard li .tx{font-weight:600;line-height:1.35}
+.pcard li .y{font-size:14px;font-weight:600;color:var(--mut)}
+.md{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.md.or{background:linear-gradient(145deg,#f3cf55,#c9971c)}.md.ar{background:linear-gradient(145deg,#d9dde2,#9aa1a9)}.md.br{background:linear-gradient(145deg,#d99a62,#a5612c)}
+.md.no{background:transparent;color:var(--mut);box-shadow:inset 0 0 0 2px var(--line)}
 .or{background:#d4a72c}.ar{background:#a7acb3}.br{background:#b36b34}.no{background:transparent;border:1.5px solid var(--mut)}
 .rank{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:0;padding:20px 24px;border-radius:8px;background:var(--dark);color:#fff}
 .rank .rk-g{width:56px;height:56px;border-radius:50%;background:#fff;padding:3px;object-fit:contain}
@@ -160,8 +168,8 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
     <h2>Qui est Arnaud</h2>
     <p class="lead">Judoka de l'équipe de France en moins de 81 kg, né à Bordeaux en 2002. Un palmarès construit depuis les cadets jusqu'au circuit mondial.</p>
     <div class="pal">
-      <div><h3 class="fl-t">Championnats de France <svg class="flag" viewBox="0 0 24 24" aria-hidden="true"><clipPath id="fr-c"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#fr-c)"><rect width="8" height="24" fill="#002395"/><rect x="8" width="8" height="24" fill="#fff"/><rect x="16" width="8" height="24" fill="#ED2939"/></g><circle cx="12" cy="12" r="11.5" fill="none" stroke="rgba(0,0,0,.15)"/></svg></h3><ul id="fr"></ul></div>
-      <div><h3 class="fl-t">International <svg class="flag" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1f6fd1"/><g fill="none" stroke="#fff" stroke-width="1.3" opacity=".9"><ellipse cx="12" cy="12" rx="4.6" ry="11"/><path d="M12 1v22M1.5 8.5h21M1.5 15.5h21"/></g><circle cx="12" cy="12" r="11.5" fill="none" stroke="rgba(0,0,0,.15)"/></svg></h3><ul id="intl"></ul></div>
+      <div class="pcard fr"><div class="ph"><svg class="flag" viewBox="0 0 24 24" aria-hidden="true"><clipPath id="fr-c"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#fr-c)"><rect width="8" height="24" fill="#002395"/><rect x="8" width="8" height="24" fill="#fff"/><rect x="16" width="8" height="24" fill="#ED2939"/></g><circle cx="12" cy="12" r="11.5" fill="none" stroke="rgba(0,0,0,.15)"/></svg><h3>Championnats de France<span class="cnt-m" id="fr-n"></span></h3></div><ul id="fr"></ul></div>
+      <div class="pcard in"><div class="ph"><svg class="flag" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1f6fd1"/><g fill="none" stroke="#fff" stroke-width="1.3" opacity=".9"><ellipse cx="12" cy="12" rx="4.6" ry="11"/><path d="M12 1v22M1.5 8.5h21M1.5 15.5h21"/></g><circle cx="12" cy="12" r="11.5" fill="none" stroke="rgba(0,0,0,.15)"/></svg><h3>International<span class="cnt-m" id="intl-n"></span></h3></div><ul id="intl"></ul></div>
       <div class="rank" id="rank">
         <img class="rk-g" src="img/ijf.png" alt="Fédération internationale de judo">
         <div class="rk-t"><span class="rk-l">Classement mondial IJF · <span style="white-space:nowrap">-81 kg</span></span><span class="rk-d">Au 20 décembre 2026</span></div>
@@ -429,9 +437,12 @@ const intl=[
  ['or','2024','Vainqueur de l\'European Open de Madrid'],
  ['or','2022','Champion d\'Europe espoirs (U23)'],
  ['ar','2022','Vice-champion du monde juniors']];
-const row=([m,y,t])=>`<li><span class="y">${y}</span><b><span class="m ${m}"></span>${t}</b></li>`;
+const pl={or:'1',ar:'2',br:'3',no:'5'};
+const row=([m,y,t])=>`<li><span class="md ${m}" aria-hidden="true">${pl[m]}</span><span class="tx">${t}</span><span class="y">${y}</span></li>`;
+const nb=a=>{const k=a.filter(r=>r[0]!=='no').length;return k+(k>1?' podiums':' podium')};
 document.getElementById('fr').innerHTML=fr.map(row).join('');
 document.getElementById('intl').innerHTML=intl.map(row).join('');
+document.getElementById('fr-n').textContent=nb(fr);document.getElementById('intl-n').textContent=nb(intl);
 
 // Pour mettre la vraie couverture : déposer img/shorts/<id>.jpg et remplacer img par ce chemin.
 const yt='https://www.youtube.com/shorts/';
