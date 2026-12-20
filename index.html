@@ -527,7 +527,7 @@ document.addEventListener('pointerdown',e=>{
 // Effet magnétique (boutons de devis)
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const mags=[...document.querySelectorAll('a.btn[href="#devis"],#f button[type=submit]')];
-  const zone=50,force=.15;
+  const zone=35,force=.15;
   mags.forEach(b=>b.classList.add('magnetic'));
   addEventListener('pointermove',e=>{
     for(const b of mags){
