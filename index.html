@@ -595,7 +595,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 
 // Galerie qui défile (ralentit au survol)
 {
-  const photos=['g1','g2','g3','g4','g5'].map(n=>`img/galerie/${n}.jpg`);
+  const photos=['g1','g6','g4','g2','g7','g5','g3','g8','g9'].map(n=>`img/galerie/${n}.jpg`);
   const mq=document.getElementById('mq');
   const one=photos.map(src=>`<img src="${src}" alt="Masterclass d'Arnaud Aregba en club" loading="lazy">`).join('');
   mq.innerHTML=one+one.replace(/alt="[^"]*"/g,'alt="" aria-hidden="true"');
