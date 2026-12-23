@@ -426,6 +426,20 @@ form .err{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
 </section>
 
 <style>
+#galerie{background:var(--dark);color:#fff;padding-inline:0;overflow:hidden}
+#galerie h2{padding-inline:max(5vw,16px);max-width:1240px;margin:0 auto 26px;color:#fff}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-track{display:flex;gap:24px;padding-right:24px;width:max-content;will-change:transform}
+.mq-track img{height:clamp(180px,24vw,260px);width:auto;border-radius:10px;object-fit:cover;flex:none;transition:transform .3s ease}
+.mq-track img:hover{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none;padding-inline:max(5vw,16px)}}
+</style>
+<section class="band" id="galerie">
+  <h2>Les masterclass en images</h2>
+  <div class="marquee" aria-label="Photos de masterclass d'Arnaud Aregba dans les clubs"><div class="mq-track" id="mq"></div></div>
+</section>
+
+<style>
 footer{background:var(--dark);color:#a9a9ae;padding:36px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px}
 footer .soc{display:flex;gap:12px}
 footer .soc a{width:46px;height:46px;border-radius:50%;border:1px solid #3a3a40;display:grid;place-items:center;color:#fff}
@@ -576,6 +590,21 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
     const run=()=>{const t0=performance.now(),d=2000;const tick=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,4);cnts.forEach(c=>c.textContent=fmt(+c.dataset.to*e));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
     const ioRank=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){ioRank.disconnect();run()}},{threshold:.5});
     ioRank.observe(document.getElementById('rank'));
+  }
+}
+
+// Galerie qui défile (ralentit au survol)
+{
+  const photos=['g1','g2','g3','g4','g5'].map(n=>`img/galerie/${n}.jpg`);
+  const mq=document.getElementById('mq');
+  const one=photos.map(src=>`<img src="${src}" alt="Masterclass d'Arnaud Aregba en club" loading="lazy">`).join('');
+  mq.innerHTML=one+one.replace(/alt="[^"]*"/g,'alt="" aria-hidden="true"');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    let x=0,v=40,cible=40,last=performance.now();
+    const box=mq.parentElement;
+    box.addEventListener('pointerenter',()=>cible=12);box.addEventListener('pointerleave',()=>cible=40);
+    const tick=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;v+=(cible-v)*Math.min(1,dt*4);x-=v*dt;const half=mq.scrollWidth/2;if(half>0&&-x>=half)x+=half;mq.style.transform=`translateX(${x}px)`;requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);
   }
 }
 
